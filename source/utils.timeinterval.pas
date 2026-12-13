@@ -125,11 +125,11 @@ type
         property Value : THourRange read FHours write FHours;
       end;
   private
-    FMicroseconds : TMicrosecond;
-    FMilliseconds : TMillisecond;
-    FSeconds : TSecond;
-    FMinutes : TMinute;
-    FHours : THour;
+    FMicroseconds : TMicrosecondRange;
+    FMilliseconds : TMillisecondRange;
+    FSeconds : TSecondRange;
+    FMinutes : TMinuteRange;
+    FHours : THourRange;
 
     function GetMicroseconds : Int64; {$IFNDEF DEBUG}inline;{$ENDIF}
     procedure SetMicroseconds (AValue : Int64); {$IFNDEF DEBUG}inline;{$ENDIF}
@@ -143,7 +143,6 @@ type
     procedure SetHours (AValue : Int64); {$IFNDEF DEBUG}inline;{$ENDIF}
   public
     constructor Create;
-    destructor Destroy; override;
 
     function ToMicroseconds : Int64; {$IFNDEF DEBUG}inline;{$ENDIF}
     function ToMilliseconds : Int64; {$IFNDEF DEBUG}inline;{$ENDIF}
@@ -171,159 +170,145 @@ implementation
 
 constructor TTimeInterval.Create;
 begin
-  FMicroseconds := TMicrosecond.Create;
-  FMilliseconds := TMillisecond.Create;
-  FSeconds := TSecond.Create;
-  FMinutes := TMinute.Create;
-  FHours := THour.Create;
-end;
-
-destructor TTimeInterval.Destroy;
-begin
-  FreeAndNil(FMicroseconds);
-  FreeAndNil(FMilliseconds);
-  FreeAndNil(FSeconds);
-  FreeAndNil(FMinutes);
-  FreeAndNil(FHours);
-  inherited Destroy;
+  inherited Create;
 end;
 
 function TTimeInterval.GetMicroseconds: Int64;
 begin
-  Result := FMicroseconds.Value;
+  Result := FMicroseconds;
 end;
 
 procedure TTimeInterval.SetMicroseconds(AValue: Int64);
 begin
   if AValue <= High(TMicrosecondRange) then
   begin
-    FMicroseconds.Value := AValue;
+    FMicroseconds := AValue;
   end else
   begin
-    FMicroseconds.Value := AValue mod 1000;
+    FMicroseconds := AValue mod 1000;
     Milliseconds := AValue div 1000;
   end;
 end;
 
 function TTimeInterval.GetMilliseconds: Int64;
 begin
-  Result := FMilliseconds.Value;
+  Result := FMilliseconds;
 end;
 
 procedure TTimeInterval.SetMilliseconds(AValue: Int64);
 begin
   if AValue <= High(TMillisecondRange) then
   begin
-    FMilliseconds.Value := AValue;
+    FMilliseconds := AValue;
   end else
   begin
-    FMilliseconds.Value := AValue mod 1000;
+    FMilliseconds := AValue mod 1000;
     Seconds := AValue div 1000;
   end;
 end;
 
 function TTimeInterval.GetSeconds: Int64;
 begin
-  Result := FSeconds.Value;
+  Result := FSeconds;
 end;
 
 procedure TTimeInterval.SetSeconds(AValue: Int64);
 begin
   if AValue <= High(TSecondRange) then
   begin
-    FSeconds.Value := AValue;
+    FSeconds := AValue;
   end else
   begin
-    FSeconds.Value := AValue mod 60;
+    FSeconds := AValue mod 60;
     Minutes := AValue div 60;
   end;
 end;
 
 function TTimeInterval.GetMinutes: Int64;
 begin
-  Result := FMinutes.Value;
+  Result := FMinutes;
 end;
 
 procedure TTimeInterval.SetMinutes(AValue: Int64);
 begin
   if AValue <= High(TMinuteRange) then
   begin
-    FMinutes.Value := AValue;
+    FMinutes := AValue;
   end else
   begin
-    FMinutes.Value := AValue mod 60;
+    FMinutes := AValue mod 60;
     Hours := AValue div 60;
   end;
 end;
 
 function TTimeInterval.GetHours: Int64;
 begin
-  Result := FHours.Value;
+  Result := FHours;
 end;
 
 procedure TTimeInterval.SetHours(AValue: Int64);
 begin
-  FHours.Value := AValue;
+  FHours := AValue;
 end;
 
 function TTimeInterval.ToString(ASuffix : string): string;
 begin
   Result := Format('%0.2d:%0.2d:%0.2d.%0.3d%0.3d',
-    [FHours.Value, FMinutes.Value, FSeconds.Value, FMilliseconds.Value,
-    FMicroseconds.Value]) + ASuffix;
+    [FHours, FMinutes, FSeconds, FMilliseconds,
+    FMicroseconds]) + ASuffix;
 end;
 
 function TTimeInterval.ToMicroseconds: Int64;
 begin
   Result := 0;
-  if FHours.Value > 0 then
-    Result := Result + (FHours.Value * 3600000000);
-  if FMinutes.Value > 0 then
-    Result := Result + (FMinutes.Value * 60000000);
-  if FSeconds.Value > 0 then
-    Result := Result + (FSeconds.Value * 1000000);
-  if FMilliseconds.Value > 0 then
-    Result := Result + (FMilliseconds.Value * 1000);
-  if FMicroseconds.Value > 0 then
-    Result := Result + FMicroseconds.Value;
+  if FHours > 0 then
+    Result := Result + (FHours * 3600000000);
+  if FMinutes > 0 then
+    Result := Result + (FMinutes * 60000000);
+  if FSeconds > 0 then
+    Result := Result + (FSeconds * 1000000);
+  if FMilliseconds > 0 then
+    Result := Result + (FMilliseconds * 1000);
+  if FMicroseconds > 0 then
+    Result := Result + FMicroseconds;
 end;
 
 function TTimeInterval.ToMilliseconds: Int64;
 begin
   Result := 0;
-  if FHours.Value > 0 then
-    Result := Result + (FHours.Value * 3600000);
-  if FMinutes.Value > 0 then
-    Result := Result + (FMinutes.Value * 60000);
-  if FSeconds.Value > 0 then
-    Result := Result + (FSeconds.Value * 1000);
-  if FMilliseconds.Value > 0 then
-    Result := Result + FMilliseconds.Value;
+  if FHours > 0 then
+    Result := Result + (FHours * 3600000);
+  if FMinutes > 0 then
+    Result := Result + (FMinutes * 60000);
+  if FSeconds > 0 then
+    Result := Result + (FSeconds * 1000);
+  if FMilliseconds > 0 then
+    Result := Result + FMilliseconds;
 end;
 
 function TTimeInterval.ToSeconds: Int64;
 begin
   Result := 0;
-  if FHours.Value > 0 then
-    Result := Result + (FHours.Value * 3600);
-  if FMinutes.Value > 0 then
-    Result := Result + (FMinutes.Value * 60);
-  if FSeconds.Value > 0 then
-    Result := Result + FSeconds.Value;
+  if FHours > 0 then
+    Result := Result + (FHours * 3600);
+  if FMinutes > 0 then
+    Result := Result + (FMinutes * 60);
+  if FSeconds > 0 then
+    Result := Result + FSeconds;
 end;
 
 function TTimeInterval.ToMinutes: Int64;
 begin
   Result := 0;
-  if FHours.Value > 0 then
-    Result := Result + (FHours.Value * 60);
-  if FMinutes.Value > 0 then
-    Result := Result + FMinutes.Value;
+  if FHours > 0 then
+    Result := Result + (FHours * 60);
+  if FMinutes > 0 then
+    Result := Result + FMinutes;
 end;
 
 function TTimeInterval.ToHours: Int64;
 begin
-  Result := FHours.Value;
+  Result := FHours;
 end;
 
 { TTimeInterval.THour }

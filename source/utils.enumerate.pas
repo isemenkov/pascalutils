@@ -63,6 +63,9 @@ type
 
     { Return enumerator for in operator. }
     function GetEnumerator : Iterator; virtual; abstract;
+
+    { Move this iterator to the next entry in place. }
+    procedure Advance; virtual;
   protected
     { Get item value. }
     function GetValue : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue
@@ -110,8 +113,11 @@ type
         { Return True if we can move to next element. }
         function MoveNext : Boolean; override;
 
-        { Return enumerator for in operator. }
+                { Return enumerator for in operator. }
         function GetEnumerator : TIterator; override;
+
+        { Move iterator to the next entry in place. }
+        procedure Advance; override;
       protected
         { Get item value. }
         function GetValue : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue
@@ -129,19 +135,22 @@ type
           {$ENDIF} read GetValue;
 
         property Current : TIterator read GetCurrent;
+            public
+        destructor Destroy; override;
       protected
         FInnerIterator : Iterator;
         FIndex : Integer;
+        FStarted : Boolean;
       end;
   public
-    constructor Create (AIterator : Iterator; AStartIndex : Integer = 0);
+        constructor Create (AIterator : Iterator; AStartIndex : Integer = 0);
+    destructor Destroy; override;
 
     { Return True if we can move to next element. }
     function MoveNext : Boolean;
 
     { Retrive the first entry. }
     function FirstEntry : TIterator;
-      {$IFNDEF DEBUG}inline;{$ENDIF}
 
     { Return enumerator for in operator. }
     function GetEnumerator : TIterator;
@@ -182,8 +191,11 @@ type
         { Return True if we can move to next element. }
         function MoveNext : Boolean; override;
 
-        { Return enumerator for in operator. }
+                { Return enumerator for in operator. }
         function GetEnumerator : TIterator; override;
+
+        { Move iterator to the next entry in place. }
+        procedure Advance; override;
       protected
         { Get item value. }
         function GetValue : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue
@@ -196,19 +208,25 @@ type
           {$ENDIF} read GetValue;
 
         property Current : TIterator read GetCurrent;
+            public
+        destructor Destroy; override;
+      protected
+        { Move inner iterator to the first entry accepted by filter. }
+        procedure SkipUnmatched;
       protected
         FInnerIterator : Iterator;
         FFunctor : Functor;
+        FStarted : Boolean;
       end;
   public
-    constructor Create (AIterator : Iterator; AFilter : Functor);
+        constructor Create (AIterator : Iterator; AFilter : Functor);
+    destructor Destroy; override;
 
     { Return True if we can move to next element. }
     function MoveNext : Boolean;
 
     { Retrive the first entry. }
     function FirstEntry : TIterator;
-      {$IFNDEF DEBUG}inline;{$ENDIF}
 
     { Return enumerator for in operator. }
     function GetEnumerator : TIterator;
@@ -226,6 +244,13 @@ type
 
 implementation
 
+{ TForwardIterator }
+
+procedure TForwardIterator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.Advance;
+begin
+  GetCurrent{$IFDEF USE_OPTIONAL}.Free{$ENDIF};
+end;
+
 { TEnumerator.TIterator }
 
 constructor TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.Create 
@@ -233,6 +258,13 @@ constructor TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.Create
 begin
   FInnerIterator := AIterator;
   FIndex := AIndex;
+  FStarted := False;
+end;
+
+destructor TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.Destroy;
+begin
+  FInnerIterator.Free;
+  inherited Destroy;
 end;
 
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.HasValue : 
@@ -250,13 +282,23 @@ end;
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.MoveNext : 
   Boolean;
 begin
+  if FStarted then
+    Advance
+  else
+    FStarted := True;
   Result := FInnerIterator.HasValue;
 end;
 
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.GetEnumerator :
   TIterator;
 begin
-  Result := TIterator.Create(FInnerIterator, FIndex);
+  Result := TIterator.Create(Iterator(FInnerIterator.GetEnumerator), FIndex);
+end;
+
+procedure TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.Advance;
+begin
+  FInnerIterator.Advance;
+  Inc(FIndex);
 end;
 
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.GetValue : 
@@ -268,9 +310,7 @@ end;
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.GetCurrent : 
   TIterator;
 begin
-  Result := TIterator.Create(FInnerIterator, FIndex);
-  FInnerIterator := Iterator(FInnerIterator.Next);
-  Inc(FIndex);
+  Result := Self;
 end;
 
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.TIterator.GetIndex : 
@@ -286,7 +326,13 @@ constructor TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.Create (AIterator :
 begin
   FStartIndex := AStartIndex;
   FBaseIterator := AIterator;
-  FIterator := TIterator.Create(AIterator, AStartIndex);
+  FIterator := FirstEntry;
+end;
+
+destructor TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.Destroy;
+begin
+  FIterator.Free;
+  inherited Destroy;
 end;
 
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.MoveNext : Boolean;
@@ -297,14 +343,14 @@ end;
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.FirstEntry : 
   TIterator;
 begin
-  Result := TIterator.Create(FBaseIterator, FStartIndex);
+  Result := TIterator.Create(Iterator(FBaseIterator.GetEnumerator),
+    FStartIndex);
 end;
 
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.GetEnumerator : 
   TIterator;
 begin
-  Result := FIterator;
-  FIterator := FIterator.Next;
+  Result := FirstEntry;
 end;
 
 function TEnumerator{$IFNDEF FPC}<V, Iterator>{$ENDIF}.GetCurrent : TIterator;
@@ -319,6 +365,40 @@ constructor TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
 begin
   FInnerIterator := AIterator;
   FFunctor := AFilter;
+  FStarted := False;
+  SkipUnmatched;
+end;
+
+destructor TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
+  .TIterator.Destroy;
+begin
+  FInnerIterator.Free;
+  inherited Destroy;
+end;
+
+procedure TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
+    .TIterator.SkipUnmatched;
+{$IFDEF USE_OPTIONAL}
+var
+  Opt : TOptionalValue;
+{$ENDIF}
+begin
+  while FInnerIterator.HasValue do
+  begin
+    {$IFDEF USE_OPTIONAL}
+    Opt := FInnerIterator.GetValue;
+    try
+      if Boolean(FFunctor.Call(Opt.Unwrap)) then
+        Exit;
+    finally
+      Opt.Free;
+    end;
+    {$ELSE}
+    if Boolean(FFunctor.Call(FInnerIterator.GetValue)) then
+      Exit;
+    {$ENDIF}
+    FInnerIterator.Advance;
+  end;
 end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
@@ -335,23 +415,25 @@ end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
   .TIterator.MoveNext : Boolean;
-var
-  Iter : Iterator;
 begin
-  Iter := Iterator(FInnerIterator);
-  while Iter.HasValue and (not Boolean(FFunctor.Call(Iter.GetValue
-    {$IFDEF USE_OPTIONAL}.Unwrap{$ENDIF}))) do
-  begin
-    Iter := Iter.Next;
-  end;
-
-  Result := Iter.HasValue;
+  if FStarted then
+    Advance
+  else
+    FStarted := True;
+  Result := FInnerIterator.HasValue;
 end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
   .TIterator.GetEnumerator : TIterator;
 begin
-  Result := TIterator.Create(FInnerIterator, FFunctor);
+  Result := TIterator.Create(Iterator(FInnerIterator.GetEnumerator), FFunctor);
+end;
+
+procedure TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
+  .TIterator.Advance;
+begin
+  FInnerIterator.Advance;
+  SkipUnmatched;
 end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
@@ -362,18 +444,8 @@ end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
   .TIterator.GetCurrent : TIterator;
-var
-  Iter : Iterator;
 begin
-  Iter := Iterator(FInnerIterator);
-  while Iter.HasValue and (not Boolean(FFunctor.Call(Iter.GetValue
-    {$IFDEF USE_OPTIONAL}.Unwrap{$ENDIF}))) do
-  begin
-    Iter := Iter.Next;
-  end;
-
-  Result := TIterator.Create(Iter, FFunctor);
-  FInnerIterator := Iter.Next;
+  Result := Self;
 end;
 
 { TFilterEnumerator }
@@ -382,8 +454,15 @@ constructor TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
   .Create (AIterator : Iterator; AFilter : Functor);
 begin
   FBaseIterator := AIterator;
-  FIterator := TIterator.Create(AIterator, AFilter);
   FFunctor := AFilter;
+  FIterator := FirstEntry;
+end;
+
+destructor TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
+  .Destroy;
+begin
+  FIterator.Free;
+  inherited Destroy;
 end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
@@ -395,14 +474,13 @@ end;
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
   .FirstEntry : TIterator;
 begin
-  Result := TIterator.Create(FBaseIterator, FFunctor);
+  Result := TIterator.Create(Iterator(FBaseIterator.GetEnumerator), FFunctor);
 end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}
   .GetEnumerator : TIterator;
 begin
-  Result := FIterator;
-  FIterator := FIterator.Next;
+  Result := FirstEntry;
 end;
 
 function TFilterEnumerator{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}

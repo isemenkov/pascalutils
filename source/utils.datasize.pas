@@ -124,11 +124,11 @@ type
       end;
 
   private
-    FBytes : TByte;
-    FKilobytes : TKilobyte;
-    FMegabytes : TMegabyte;
-    FGigabytes : TGigabyte;
-    FTerabytes : TTerabyte;
+    FBytes : TByteRange;
+    FKilobytes : TKilobyteRange;
+    FMegabytes : TMegabyteRange;
+    FGigabytes : TGigabyteRange;
+    FTerabytes : TTerabyteRange;
 
     function GetBytes : Int64; 
       {$IFNDEF DEBUG}inline;{$ENDIF}
@@ -161,7 +161,6 @@ type
       {$IFNDEF DEBUG}inline;{$ENDIF}
   public
     constructor Create;
-    destructor Destroy; override;
 
     function ToBytes : Int64; 
       {$IFNDEF DEBUG}inline;{$ENDIF}
@@ -199,179 +198,164 @@ implementation
 
 function TDataSize.GetBytes: Int64;
 begin
-  Result := FBytes.Value;
+  Result := FBytes;
 end;
 
 procedure TDataSize.SetBytes(ASize: Int64);
 begin
   if ASize <= High(TByteRange) then
   begin
-    FBytes.Value := ASize;
+    FBytes := ASize;
   end else
   begin
-    FBytes.Value := ASize mod 1024;
+    FBytes := ASize mod 1024;
     Kilobytes := ASize div 1024;
   end;
 end;
 
 function TDataSize.GetKilobytes: Int64;
 begin
-  Result := FKilobytes.Value;
+  Result := FKilobytes;
 end;
 
 procedure TDataSize.SetKilobytes(ASize: Int64);
 begin
   if ASize <= High(TKilobyteRange) then
   begin
-    FKilobytes.Value := ASize;
+    FKilobytes := ASize;
   end else
   begin
-    FKilobytes.Value := ASize mod 1024;
+    FKilobytes := ASize mod 1024;
     Megabytes := ASize div 1024;
   end;
 end;
 
 function TDataSize.GetMegabytes: Int64;
 begin
-  Result := FMegabytes.Value;
+  Result := FMegabytes;
 end;
 
 procedure TDataSize.SetMegabytes(ASize: Int64);
 begin
   if ASize <= High(TMegabyteRange) then
   begin
-    FMegabytes.Value := ASize;
+    FMegabytes := ASize;
   end else
   begin
-    FMegabytes.Value := ASize mod 1024;
+    FMegabytes := ASize mod 1024;
     Gigabytes := ASize div 1024;
   end;
 end;
 
 function TDataSize.GetGigabytes: Int64;
 begin
-  Result := FGigabytes.Value;
+  Result := FGigabytes;
 end;
 
 procedure TDataSize.SetGigabytes(ASize: Int64);
 begin
   if ASize <= High(TGigabyteRange) then
   begin
-    FGigabytes.Value := ASize;
+    FGigabytes := ASize;
   end else
   begin
-    FGigabytes.Value := ASize mod 1024;
+    FGigabytes := ASize mod 1024;
     Terabytes := ASize div 1024;
   end;
 end;
 
 function TDataSize.GetTerabytes : Int64;
 begin
-  Result := FTerabytes.Value;
+  Result := FTerabytes;
 end;
 
 procedure TDataSize.SetTerabytes (ASize : Int64);
 begin
-  FTerabytes.Value := ASize;
+  FTerabytes := ASize;
 end;
 
 constructor TDataSize.Create;
 begin
-  FBytes := TByte.Create;
-  FKilobytes := TKilobyte.Create;
-  FMegabytes := TMegabyte.Create;
-  FGigabytes := TGigabyte.Create;
-  FTerabytes := TTerabyte.Create;
-end;
-
-destructor TDataSize.Destroy;
-begin
-  FreeAndNil(FBytes);
-  FreeAndNil(FKilobytes);
-  FreeAndNil(FMegabytes);
-  FreeAndNil(FGigabytes);
-  FreeAndNil(FTerabytes);
-
-  inherited Destroy;
+  inherited Create;
 end;
 
 function TDataSize.ToBytes: Int64;
 begin
   Result := 0;
-  if FTerabytes.Value > 0 then
-    Result := Result + (FTerabytes.Value * 1099511628000);
-  if FGigabytes.Value > 0 then
-    Result := Result + (FGigabytes.Value * 1073741824);
-  if FMegabytes.Value > 0 then
-    Result := Result + (FMegabytes.Value * 1048576);
-  if FKilobytes.Value > 0 then
-    Result := Result + (FKilobytes.Value * 1024);
-  if FBytes.Value > 0 then
-    Result := Result + FBytes.Value;
+  if FTerabytes > 0 then
+    Result := Result + (FTerabytes * 1099511627776);
+  if FGigabytes > 0 then
+    Result := Result + (FGigabytes * 1073741824);
+  if FMegabytes > 0 then
+    Result := Result + (FMegabytes * 1048576);
+  if FKilobytes > 0 then
+    Result := Result + (FKilobytes * 1024);
+  if FBytes > 0 then
+    Result := Result + FBytes;
 end;
 
 function TDataSize.ToKilobytes: Int64;
 begin
   Result := 0;
-  if FTerabytes.Value > 0 then
-    Result := Result + (FTerabytes.Value * 1073741824);
-  if FGigabytes.Value > 0 then
-    Result := Result + (FGigabytes.Value * 1048576);
-  if FMegabytes.Value > 0 then
-    Result := Result + (FMegabytes.Value * 1024);
-  if FKilobytes.Value > 0 then
-    Result := Result + FKilobytes.Value;
+  if FTerabytes > 0 then
+    Result := Result + (FTerabytes * 1073741824);
+  if FGigabytes > 0 then
+    Result := Result + (FGigabytes * 1048576);
+  if FMegabytes > 0 then
+    Result := Result + (FMegabytes * 1024);
+  if FKilobytes > 0 then
+    Result := Result + FKilobytes;
 end;
 
 function TDataSize.ToMegabytes: Int64;
 begin
   Result := 0;
-  if FTerabytes.Value > 0 then
-    Result := Result + (FTerabytes.Value * 1048576);
-  if FGigabytes.Value > 0 then
-    Result := Result + (FGigabytes.Value * 1024);
-  if FMegabytes.Value > 0 then
-    Result := Result + FMegabytes.Value;
+  if FTerabytes > 0 then
+    Result := Result + (FTerabytes * 1048576);
+  if FGigabytes > 0 then
+    Result := Result + (FGigabytes * 1024);
+  if FMegabytes > 0 then
+    Result := Result + FMegabytes;
 end;
 
 function TDataSize.ToGigabytes: Int64;
 begin
   Result := 0;
-  if FTerabytes.Value > 0 then
-    Result := Result + (FTerabytes.Value * 1024);
-  if FGigabytes.Value > 0 then  
-    Result := Result + FGigabytes.Value;
+  if FTerabytes > 0 then
+    Result := Result + (FTerabytes * 1024);
+  if FGigabytes > 0 then  
+    Result := Result + FGigabytes;
 end;
 
 function TDataSize.ToTerabytes : Int64;
 begin
-  Result := FTerabytes.Value;
+  Result := FTerabytes;
 end;
 
 function TDataSize.ToString (ASuffix : string): string;
 begin
-  if FTerabytes.Value > 0 then
+  if FTerabytes > 0 then
   begin
     Result := Format('%0.1d,%0.2d',
-      [FTerabytes.Value, FGigabytes.Value]) + ' TiB' + ASuffix;
+      [FTerabytes, FGigabytes]) + ' TiB' + ASuffix;
   end else
-  if FGigabytes.Value > 0 then
+  if FGigabytes > 0 then
   begin
     Result := Format('%0.1d,%0.2d',
-      [FGigabytes.Value, FMegabytes.Value]) + ' GiB' + ASuffix;
+      [FGigabytes, FMegabytes]) + ' GiB' + ASuffix;
   end else
-  if FMegabytes.Value > 0 then
+  if FMegabytes > 0 then
   begin
     Result := Format('%0.1d,%0.2d',
-      [FMegabytes.Value, FKilobytes.Value]) + ' MiB' + ASuffix;
+      [FMegabytes, FKilobytes]) + ' MiB' + ASuffix;
   end else
-  if FKilobytes.Value > 0 then
+  if FKilobytes > 0 then
   begin
     Result := Format('%0.1d,%0.2d',
-      [FKilobytes.Value, FBytes.Value]) + ' KiB' + ASuffix;
+      [FKilobytes, FBytes]) + ' KiB' + ASuffix;
   end else
   begin
-    Result := Format('%0.1d', [FBytes.Value]) + ' B' + ASuffix;
+    Result := Format('%0.1d', [FBytes]) + ' B' + ASuffix;
   end;
 end;
 

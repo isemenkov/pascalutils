@@ -96,26 +96,21 @@ type
 
     { Set variant value to T2. }
     procedure SetValue (AValue : T2); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
       end;
   protected
     procedure DeleteValue;
@@ -150,33 +145,26 @@ type
 
     { Set variant value to T3. }
     procedure SetValue (AValue : T3); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
       end;
   protected
     procedure DeleteValue;
@@ -216,40 +204,31 @@ type
 
     { Set variant value to T4. }
     procedure SetValue (AValue : T4); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
+
+    { Return variant value as T4. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue4 : T4;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-
-      { Variant T4 data type. }
-      PValue4 = ^Value4;
-      Value4 = record
-        Value : T4;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
-        VALUE_TYPE4 : (Value4 : PValue4);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
+        Value4 : T4;
       end;
   protected
     procedure DeleteValue;
@@ -294,47 +273,36 @@ type
 
     { Set variant value to T5. }
     procedure SetValue (AValue : T5); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
+
+    { Return variant value as T4. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue4 : T4;
+
+    { Return variant value as T5. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue5 : T5;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-
-      { Variant T4 data type. }
-      PValue4 = ^Value4;
-      Value4 = record
-        Value : T4;
-      end;
-
-      { Variant T5 data type. }
-      PValue5 = ^Value5;
-      Value5 = record
-        Value : T5;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
-        VALUE_TYPE4 : (Value4 : PValue4);
-        VALUE_TYPE5 : (Value5 : PValue5);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
+        Value4 : T4;
+        Value5 : T5;
       end;
   protected
     procedure DeleteValue;
@@ -384,54 +352,41 @@ type
 
     { Set variant value to T6. }
     procedure SetValue (AValue : T6); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
+
+    { Return variant value as T4. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue4 : T4;
+
+    { Return variant value as T5. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue5 : T5;
+
+    { Return variant value as T6. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue6 : T6;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-
-      { Variant T4 data type. }
-      PValue4 = ^Value4;
-      Value4 = record
-        Value : T4;
-      end;
-
-      { Variant T5 data type. }
-      PValue5 = ^Value5;
-      Value5 = record
-        Value : T5;
-      end;
-
-      { Variant T6 data type. }
-      PValue6 = ^Value6;
-      Value6 = record
-        Value : T6;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
-        VALUE_TYPE4 : (Value4 : PValue4);
-        VALUE_TYPE5 : (Value5 : PValue5);
-        VALUE_TYPE6 : (Value6 : PValue6);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
+        Value4 : T4;
+        Value5 : T5;
+        Value6 : T6;
       end;
   protected
     procedure DeleteValue;
@@ -486,61 +441,46 @@ type
 
     { Set variant value to T7. }
     procedure SetValue (AValue : T7); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
+
+    { Return variant value as T4. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue4 : T4;
+
+    { Return variant value as T5. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue5 : T5;
+
+    { Return variant value as T6. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue6 : T6;
+
+    { Return variant value as T7. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue7 : T7;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-
-      { Variant T4 data type. }
-      PValue4 = ^Value4;
-      Value4 = record
-        Value : T4;
-      end;
-
-      { Variant T5 data type. }
-      PValue5 = ^Value5;
-      Value5 = record
-        Value : T5;
-      end;
-
-      { Variant T6 data type. }
-      PValue6 = ^Value6;
-      Value6 = record
-        Value : T6;
-      end;
-
-      { Variant T7 data type. }
-      PValue7 = ^Value7;
-      Value7 = record
-        Value : T7;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
-        VALUE_TYPE4 : (Value4 : PValue4);
-        VALUE_TYPE5 : (Value5 : PValue5);
-        VALUE_TYPE6 : (Value6 : PValue6);
-        VALUE_TYPE7 : (Value7 : PValue7);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
+        Value4 : T4;
+        Value5 : T5;
+        Value6 : T6;
+        Value7 : T7;
       end;
   protected
     procedure DeleteValue;
@@ -600,68 +540,51 @@ type
 
     { Set variant value to T8. }
     procedure SetValue (AValue : T8); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
+
+    { Return variant value as T4. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue4 : T4;
+
+    { Return variant value as T5. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue5 : T5;
+
+    { Return variant value as T6. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue6 : T6;
+
+    { Return variant value as T7. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue7 : T7;
+
+    { Return variant value as T8. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue8 : T8;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-
-      { Variant T4 data type. }
-      PValue4 = ^Value4;
-      Value4 = record
-        Value : T4;
-      end;
-
-      { Variant T5 data type. }
-      PValue5 = ^Value5;
-      Value5 = record
-        Value : T5;
-      end;
-
-      { Variant T6 data type. }
-      PValue6 = ^Value6;
-      Value6 = record
-        Value : T6;
-      end;
-
-      { Variant T7 data type. }
-      PValue7 = ^Value7;
-      Value7 = record
-        Value : T7;
-      end;
-
-      { Variant T8 data type. }
-      PValue8 = ^Value8;
-      Value8 = record
-        Value : T8;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
-        VALUE_TYPE4 : (Value4 : PValue4);
-        VALUE_TYPE5 : (Value5 : PValue5);
-        VALUE_TYPE6 : (Value6 : PValue6);
-        VALUE_TYPE7 : (Value7 : PValue7);
-        VALUE_TYPE8 : (Value8 : PValue8);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
+        Value4 : T4;
+        Value5 : T5;
+        Value6 : T6;
+        Value7 : T7;
+        Value8 : T8;
       end;
   protected
     procedure DeleteValue;
@@ -727,75 +650,56 @@ type
 
     { Set variant value to T9. }
     procedure SetValue (AValue : T9); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
+
+    { Return variant value as T4. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue4 : T4;
+
+    { Return variant value as T5. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue5 : T5;
+
+    { Return variant value as T6. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue6 : T6;
+
+    { Return variant value as T7. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue7 : T7;
+
+    { Return variant value as T8. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue8 : T8;
+
+    { Return variant value as T9. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue9 : T9;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-
-      { Variant T4 data type. }
-      PValue4 = ^Value4;
-      Value4 = record
-        Value : T4;
-      end;
-
-      { Variant T5 data type. }
-      PValue5 = ^Value5;
-      Value5 = record
-        Value : T5;
-      end;
-
-      { Variant T6 data type. }
-      PValue6 = ^Value6;
-      Value6 = record
-        Value : T6;
-      end;
-
-      { Variant T7 data type. }
-      PValue7 = ^Value7;
-      Value7 = record
-        Value : T7;
-      end;
-
-      { Variant T8 data type. }
-      PValue8 = ^Value8;
-      Value8 = record
-        Value : T8;
-      end;
-
-      { Variant T9 data type. }
-      PValue9 = ^Value9;
-      Value9 = record
-        Value : T9;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
-        VALUE_TYPE4 : (Value4 : PValue4);
-        VALUE_TYPE5 : (Value5 : PValue5);
-        VALUE_TYPE6 : (Value6 : PValue6);
-        VALUE_TYPE7 : (Value7 : PValue7);
-        VALUE_TYPE8 : (Value8 : PValue8);
-        VALUE_TYPE9 : (Value9 : PValue9);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
+        Value4 : T4;
+        Value5 : T5;
+        Value6 : T6;
+        Value7 : T7;
+        Value8 : T8;
+        Value9 : T9;
       end;
   protected
     procedure DeleteValue;
@@ -866,82 +770,61 @@ type
 
     { Set variant value to T10. }
     procedure SetValue (AValue : T10); overload;
+
+    { Return variant value as T1. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue1 : T1;
+
+    { Return variant value as T2. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue2 : T2;
+
+    { Return variant value as T3. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue3 : T3;
+
+    { Return variant value as T4. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue4 : T4;
+
+    { Return variant value as T5. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue5 : T5;
+
+    { Return variant value as T6. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue6 : T6;
+
+    { Return variant value as T7. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue7 : T7;
+
+    { Return variant value as T8. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue8 : T8;
+
+    { Return variant value as T9. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue9 : T9;
+
+    { Return variant value as T10. Raise ETypeUndefinedException if variant
+      holds another type. }
+    function GetValue10 : T10;
   protected
     type
-      { Variant T1 data type. }
-      PValue1 = ^Value1;
-      Value1 = record
-        Value : T1;
-      end;
-      
-      { Variant T2 data type. }
-      PValue2 = ^Value2;
-      Value2 = record
-        Value : T2;
-      end;
-
-      { Variant T3 data type. }
-      PValue3 = ^Value3;
-      Value3 = record
-        Value : T3;
-      end;
-
-      { Variant T4 data type. }
-      PValue4 = ^Value4;
-      Value4 = record
-        Value : T4;
-      end;
-
-      { Variant T5 data type. }
-      PValue5 = ^Value5;
-      Value5 = record
-        Value : T5;
-      end;
-
-      { Variant T6 data type. }
-      PValue6 = ^Value6;
-      Value6 = record
-        Value : T6;
-      end;
-
-      { Variant T7 data type. }
-      PValue7 = ^Value7;
-      Value7 = record
-        Value : T7;
-      end;
-
-      { Variant T8 data type. }
-      PValue8 = ^Value8;
-      Value8 = record
-        Value : T8;
-      end;
-
-      { Variant T9 data type. }
-      PValue9 = ^Value9;
-      Value9 = record
-        Value : T9;
-      end;
-
-      { Variant T10 data type. }
-      PValue10 = ^Value10;
-      Value10 = record
-        Value : T10;
-      end;
-      
       { Variant data container. }
       TValueData = record
-      ValueType : TValueType;
-      case TValueType of
-        VALUE_TYPE1 : (Value1 : PValue1);
-        VALUE_TYPE2 : (Value2 : PValue2);
-        VALUE_TYPE3 : (Value3 : PValue3);
-        VALUE_TYPE4 : (Value4 : PValue4);
-        VALUE_TYPE5 : (Value5 : PValue5);
-        VALUE_TYPE6 : (Value6 : PValue6);
-        VALUE_TYPE7 : (Value7 : PValue7);
-        VALUE_TYPE8 : (Value8 : PValue8);
-        VALUE_TYPE9 : (Value9 : PValue9);
-        VALUE_TYPE10 : (Value10 : PValue10);
+        ValueType : TValueType;
+        Value1 : T1;
+        Value2 : T2;
+        Value3 : T3;
+        Value4 : T4;
+        Value5 : T5;
+        Value6 : T6;
+        Value7 : T7;
+        Value8 : T8;
+        Value9 : T9;
+        Value10 : T10;
       end;
   protected
     procedure DeleteValue;
@@ -974,8 +857,6 @@ end;
 constructor TVariant2{$IFNDEF FPC}<T1, T2>{$ENDIF}.Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant2{$IFNDEF FPC}<T1, T2>{$ENDIF}.Destroy;
@@ -988,10 +869,10 @@ procedure TVariant2{$IFNDEF FPC}<T1, T2>{$ENDIF}.DeleteValue;
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
   end;
 end;
@@ -1005,10 +886,10 @@ function TVariant2{$IFNDEF FPC}<T1, T2>{$ENDIF}.GetValue : TVariantValue;
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
   end;
 
@@ -1021,10 +902,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant2{$IFNDEF FPC}<T1, T2>{$ENDIF}.SetValue (AValue : T2);
@@ -1033,10 +913,23 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
+end;
+
+function TVariant2{$IFNDEF FPC}<T1, T2>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant2{$IFNDEF FPC}<T1, T2>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
 end;
 
 { TVariant3 }
@@ -1044,8 +937,6 @@ end;
 constructor TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.Destroy;
@@ -1058,13 +949,13 @@ procedure TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.DeleteValue;
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
   end;
 end;
@@ -1078,13 +969,13 @@ function TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.GetValue : TVariantValue;
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
   end;
 
@@ -1097,10 +988,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.SetValue (AValue : T2);
@@ -1109,10 +999,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.SetValue (AValue : T3);
@@ -1121,10 +1010,30 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
+end;
+
+function TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant3{$IFNDEF FPC}<T1, T2, T3>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
 end;
 
 { TVariant4 }
@@ -1132,8 +1041,6 @@ end;
 constructor TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.Destroy;
@@ -1146,16 +1053,16 @@ procedure TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.DeleteValue;
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
     VALUE_TYPE4 : begin
-      Dispose(FValue.Value4);
+      FValue.Value4 := Default(T4);
     end;
   end;
 end;
@@ -1170,16 +1077,16 @@ function TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.GetValue :
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
     VALUE_TYPE4 : begin
-      Exit(TVariantValue4.Create(FValue.Value4^.Value));
+      Exit(TVariantValue4.Create(FValue.Value4));
     end;
   end;
 
@@ -1192,10 +1099,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.SetValue (AValue : T2);
@@ -1204,10 +1110,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.SetValue (AValue : T3);
@@ -1216,10 +1121,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
 end;
 
 procedure TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.SetValue (AValue : T4);
@@ -1228,10 +1132,37 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE4;
-    New(FValue.Value4);
   end;
   
-  FValue.Value4^.Value := AValue;
+  FValue.Value4 := AValue;
+end;
+
+function TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
+end;
+
+function TVariant4{$IFNDEF FPC}<T1, T2, T3, T4>{$ENDIF}.GetValue4 : T4;
+begin
+  if FValue.ValueType <> VALUE_TYPE4 then
+    raise ETypeUndefinedException.Create('Variant value is not T4.');
+  Result := FValue.Value4;
 end;
 
 { TVariant5 }
@@ -1239,8 +1170,6 @@ end;
 constructor TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.Destroy;
@@ -1253,19 +1182,19 @@ procedure TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.DeleteValue;
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
     VALUE_TYPE4 : begin
-      Dispose(FValue.Value4);
+      FValue.Value4 := Default(T4);
     end;
     VALUE_TYPE5 : begin
-      Dispose(FValue.Value5);
+      FValue.Value5 := Default(T5);
     end;
   end;
 end;
@@ -1281,19 +1210,19 @@ function TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.GetValue :
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
     VALUE_TYPE4 : begin
-      Exit(TVariantValue4.Create(FValue.Value4^.Value));
+      Exit(TVariantValue4.Create(FValue.Value4));
     end;
     VALUE_TYPE5 : begin
-      Exit(TVariantValue5.Create(FValue.Value5^.Value));
+      Exit(TVariantValue5.Create(FValue.Value5));
     end;
   end;
 
@@ -1307,10 +1236,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.SetValue (AValue : 
@@ -1320,10 +1248,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.SetValue (AValue : 
@@ -1333,10 +1260,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
 end;
 
 procedure TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.SetValue (AValue : 
@@ -1346,10 +1272,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE4;
-    New(FValue.Value4);
   end;
   
-  FValue.Value4^.Value := AValue;
+  FValue.Value4 := AValue;
 end;
 
 procedure TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.SetValue (AValue : 
@@ -1359,10 +1284,44 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE5;
-    New(FValue.Value5);
   end;
   
-  FValue.Value5^.Value := AValue;
+  FValue.Value5 := AValue;
+end;
+
+function TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
+end;
+
+function TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.GetValue4 : T4;
+begin
+  if FValue.ValueType <> VALUE_TYPE4 then
+    raise ETypeUndefinedException.Create('Variant value is not T4.');
+  Result := FValue.Value4;
+end;
+
+function TVariant5{$IFNDEF FPC}<T1, T2, T3, T4, T5>{$ENDIF}.GetValue5 : T5;
+begin
+  if FValue.ValueType <> VALUE_TYPE5 then
+    raise ETypeUndefinedException.Create('Variant value is not T5.');
+  Result := FValue.Value5;
 end;
 
 { TVariant6 }
@@ -1370,8 +1329,6 @@ end;
 constructor TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.Destroy;
@@ -1384,22 +1341,22 @@ procedure TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.DeleteValue;
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
     VALUE_TYPE4 : begin
-      Dispose(FValue.Value4);
+      FValue.Value4 := Default(T4);
     end;
     VALUE_TYPE5 : begin
-      Dispose(FValue.Value5);
+      FValue.Value5 := Default(T5);
     end;
     VALUE_TYPE6 : begin
-      Dispose(FValue.Value6);
+      FValue.Value6 := Default(T6);
     end;
   end;
 end;
@@ -1415,22 +1372,22 @@ function TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.GetValue :
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
     VALUE_TYPE4 : begin
-      Exit(TVariantValue4.Create(FValue.Value4^.Value));
+      Exit(TVariantValue4.Create(FValue.Value4));
     end;
     VALUE_TYPE5 : begin
-      Exit(TVariantValue5.Create(FValue.Value5^.Value));
+      Exit(TVariantValue5.Create(FValue.Value5));
     end;
     VALUE_TYPE6 : begin
-      Exit(TVariantValue6.Create(FValue.Value6^.Value));
+      Exit(TVariantValue6.Create(FValue.Value6));
     end;
   end;
 
@@ -1444,10 +1401,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.SetValue 
@@ -1457,10 +1413,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.SetValue 
@@ -1470,10 +1425,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
 end;
 
 procedure TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.SetValue 
@@ -1483,10 +1437,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE4;
-    New(FValue.Value4);
   end;
   
-  FValue.Value4^.Value := AValue;
+  FValue.Value4 := AValue;
 end;
 
 procedure TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.SetValue 
@@ -1496,10 +1449,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE5;
-    New(FValue.Value5);
   end;
   
-  FValue.Value5^.Value := AValue;
+  FValue.Value5 := AValue;
 end;
 
 procedure TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.SetValue 
@@ -1509,10 +1461,51 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE6;
-    New(FValue.Value6);
   end;
   
-  FValue.Value6^.Value := AValue;
+  FValue.Value6 := AValue;
+end;
+
+function TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
+end;
+
+function TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.GetValue4 : T4;
+begin
+  if FValue.ValueType <> VALUE_TYPE4 then
+    raise ETypeUndefinedException.Create('Variant value is not T4.');
+  Result := FValue.Value4;
+end;
+
+function TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.GetValue5 : T5;
+begin
+  if FValue.ValueType <> VALUE_TYPE5 then
+    raise ETypeUndefinedException.Create('Variant value is not T5.');
+  Result := FValue.Value5;
+end;
+
+function TVariant6{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6>{$ENDIF}.GetValue6 : T6;
+begin
+  if FValue.ValueType <> VALUE_TYPE6 then
+    raise ETypeUndefinedException.Create('Variant value is not T6.');
+  Result := FValue.Value6;
 end;
 
 { TVariant7 }
@@ -1520,8 +1513,6 @@ end;
 constructor TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.Destroy;
@@ -1535,25 +1526,25 @@ procedure TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
     VALUE_TYPE4 : begin
-      Dispose(FValue.Value4);
+      FValue.Value4 := Default(T4);
     end;
     VALUE_TYPE5 : begin
-      Dispose(FValue.Value5);
+      FValue.Value5 := Default(T5);
     end;
     VALUE_TYPE6 : begin
-      Dispose(FValue.Value6);
+      FValue.Value6 := Default(T6);
     end;
     VALUE_TYPE7 : begin
-      Dispose(FValue.Value7);
+      FValue.Value7 := Default(T7);
     end;
   end;
 end;
@@ -1569,25 +1560,25 @@ function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue :
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
     VALUE_TYPE4 : begin
-      Exit(TVariantValue4.Create(FValue.Value4^.Value));
+      Exit(TVariantValue4.Create(FValue.Value4));
     end;
     VALUE_TYPE5 : begin
-      Exit(TVariantValue5.Create(FValue.Value5^.Value));
+      Exit(TVariantValue5.Create(FValue.Value5));
     end;
     VALUE_TYPE6 : begin
-      Exit(TVariantValue6.Create(FValue.Value6^.Value));
+      Exit(TVariantValue6.Create(FValue.Value6));
     end;
     VALUE_TYPE7 : begin
-      Exit(TVariantValue7.Create(FValue.Value7^.Value));
+      Exit(TVariantValue7.Create(FValue.Value7));
     end;
   end;
 
@@ -1601,10 +1592,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.SetValue 
@@ -1614,10 +1604,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.SetValue 
@@ -1627,10 +1616,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
 end;
 
 procedure TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.SetValue 
@@ -1640,10 +1628,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE4;
-    New(FValue.Value4);
   end;
   
-  FValue.Value4^.Value := AValue;
+  FValue.Value4 := AValue;
 end;
 
 procedure TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.SetValue 
@@ -1653,10 +1640,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE5;
-    New(FValue.Value5);
   end;
   
-  FValue.Value5^.Value := AValue;
+  FValue.Value5 := AValue;
 end;
 
 procedure TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.SetValue 
@@ -1666,10 +1652,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE6;
-    New(FValue.Value6);
   end;
   
-  FValue.Value6^.Value := AValue;
+  FValue.Value6 := AValue;
 end;
 
 procedure TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.SetValue 
@@ -1679,10 +1664,58 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE7;
-    New(FValue.Value7);
   end;
   
-  FValue.Value7^.Value := AValue;
+  FValue.Value7 := AValue;
+end;
+
+function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
+end;
+
+function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue4 : T4;
+begin
+  if FValue.ValueType <> VALUE_TYPE4 then
+    raise ETypeUndefinedException.Create('Variant value is not T4.');
+  Result := FValue.Value4;
+end;
+
+function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue5 : T5;
+begin
+  if FValue.ValueType <> VALUE_TYPE5 then
+    raise ETypeUndefinedException.Create('Variant value is not T5.');
+  Result := FValue.Value5;
+end;
+
+function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue6 : T6;
+begin
+  if FValue.ValueType <> VALUE_TYPE6 then
+    raise ETypeUndefinedException.Create('Variant value is not T6.');
+  Result := FValue.Value6;
+end;
+
+function TVariant7{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7>{$ENDIF}.GetValue7 : T7;
+begin
+  if FValue.ValueType <> VALUE_TYPE7 then
+    raise ETypeUndefinedException.Create('Variant value is not T7.');
+  Result := FValue.Value7;
 end;
 
 { TVariant8 }
@@ -1691,8 +1724,6 @@ constructor TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
   .Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1707,28 +1738,28 @@ procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
     VALUE_TYPE4 : begin
-      Dispose(FValue.Value4);
+      FValue.Value4 := Default(T4);
     end;
     VALUE_TYPE5 : begin
-      Dispose(FValue.Value5);
+      FValue.Value5 := Default(T5);
     end;
     VALUE_TYPE6 : begin
-      Dispose(FValue.Value6);
+      FValue.Value6 := Default(T6);
     end;
     VALUE_TYPE7 : begin
-      Dispose(FValue.Value7);
+      FValue.Value7 := Default(T7);
     end;
     VALUE_TYPE8 : begin
-      Dispose(FValue.Value8);
+      FValue.Value8 := Default(T8);
     end;
   end;
 end;
@@ -1744,28 +1775,28 @@ function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
     VALUE_TYPE4 : begin
-      Exit(TVariantValue4.Create(FValue.Value4^.Value));
+      Exit(TVariantValue4.Create(FValue.Value4));
     end;
     VALUE_TYPE5 : begin
-      Exit(TVariantValue5.Create(FValue.Value5^.Value));
+      Exit(TVariantValue5.Create(FValue.Value5));
     end;
     VALUE_TYPE6 : begin
-      Exit(TVariantValue6.Create(FValue.Value6^.Value));
+      Exit(TVariantValue6.Create(FValue.Value6));
     end;
     VALUE_TYPE7 : begin
-      Exit(TVariantValue7.Create(FValue.Value7^.Value));
+      Exit(TVariantValue7.Create(FValue.Value7));
     end;
     VALUE_TYPE8 : begin
-      Exit(TVariantValue8.Create(FValue.Value8^.Value));
+      Exit(TVariantValue8.Create(FValue.Value8));
     end;
   end;
 
@@ -1779,10 +1810,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1792,10 +1822,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1805,10 +1834,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
 end;
 
 procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1818,10 +1846,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE4;
-    New(FValue.Value4);
   end;
   
-  FValue.Value4^.Value := AValue;
+  FValue.Value4 := AValue;
 end;
 
 procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1831,10 +1858,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE5;
-    New(FValue.Value5);
   end;
   
-  FValue.Value5^.Value := AValue;
+  FValue.Value5 := AValue;
 end;
 
 procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1844,10 +1870,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE6;
-    New(FValue.Value6);
   end;
   
-  FValue.Value6^.Value := AValue;
+  FValue.Value6 := AValue;
 end;
 
 procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1857,10 +1882,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE7;
-    New(FValue.Value7);
   end;
   
-  FValue.Value7^.Value := AValue;
+  FValue.Value7 := AValue;
 end;
 
 procedure TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}
@@ -1870,10 +1894,65 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE8;
-    New(FValue.Value8);
   end;
   
-  FValue.Value8^.Value := AValue;
+  FValue.Value8 := AValue;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue4 : T4;
+begin
+  if FValue.ValueType <> VALUE_TYPE4 then
+    raise ETypeUndefinedException.Create('Variant value is not T4.');
+  Result := FValue.Value4;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue5 : T5;
+begin
+  if FValue.ValueType <> VALUE_TYPE5 then
+    raise ETypeUndefinedException.Create('Variant value is not T5.');
+  Result := FValue.Value5;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue6 : T6;
+begin
+  if FValue.ValueType <> VALUE_TYPE6 then
+    raise ETypeUndefinedException.Create('Variant value is not T6.');
+  Result := FValue.Value6;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue7 : T7;
+begin
+  if FValue.ValueType <> VALUE_TYPE7 then
+    raise ETypeUndefinedException.Create('Variant value is not T7.');
+  Result := FValue.Value7;
+end;
+
+function TVariant8{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8>{$ENDIF}.GetValue8 : T8;
+begin
+  if FValue.ValueType <> VALUE_TYPE8 then
+    raise ETypeUndefinedException.Create('Variant value is not T8.');
+  Result := FValue.Value8;
 end;
 
 { TVariant9 }
@@ -1882,8 +1961,6 @@ constructor TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
   .Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -1898,31 +1975,31 @@ procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
     VALUE_TYPE4 : begin
-      Dispose(FValue.Value4);
+      FValue.Value4 := Default(T4);
     end;
     VALUE_TYPE5 : begin
-      Dispose(FValue.Value5);
+      FValue.Value5 := Default(T5);
     end;
     VALUE_TYPE6 : begin
-      Dispose(FValue.Value6);
+      FValue.Value6 := Default(T6);
     end;
     VALUE_TYPE7 : begin
-      Dispose(FValue.Value7);
+      FValue.Value7 := Default(T7);
     end;
     VALUE_TYPE8 : begin
-      Dispose(FValue.Value8);
+      FValue.Value8 := Default(T8);
     end;
     VALUE_TYPE9 : begin
-      Dispose(FValue.Value9);
+      FValue.Value9 := Default(T9);
     end;
   end;
 end;
@@ -1938,31 +2015,31 @@ function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
     VALUE_TYPE4 : begin
-      Exit(TVariantValue4.Create(FValue.Value4^.Value));
+      Exit(TVariantValue4.Create(FValue.Value4));
     end;
     VALUE_TYPE5 : begin
-      Exit(TVariantValue5.Create(FValue.Value5^.Value));
+      Exit(TVariantValue5.Create(FValue.Value5));
     end;
     VALUE_TYPE6 : begin
-      Exit(TVariantValue6.Create(FValue.Value6^.Value));
+      Exit(TVariantValue6.Create(FValue.Value6));
     end;
     VALUE_TYPE7 : begin
-      Exit(TVariantValue7.Create(FValue.Value7^.Value));
+      Exit(TVariantValue7.Create(FValue.Value7));
     end;
     VALUE_TYPE8 : begin
-      Exit(TVariantValue8.Create(FValue.Value8^.Value));
+      Exit(TVariantValue8.Create(FValue.Value8));
     end;
     VALUE_TYPE9 : begin
-      Exit(TVariantValue9.Create(FValue.Value9^.Value));
+      Exit(TVariantValue9.Create(FValue.Value9));
     end;
   end;
 
@@ -1976,10 +2053,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -1989,10 +2065,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -2002,10 +2077,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -2015,10 +2089,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE4;
-    New(FValue.Value4);
   end;
   
-  FValue.Value4^.Value := AValue;
+  FValue.Value4 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -2028,10 +2101,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE5;
-    New(FValue.Value5);
   end;
   
-  FValue.Value5^.Value := AValue;
+  FValue.Value5 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -2041,10 +2113,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE6;
-    New(FValue.Value6);
   end;
   
-  FValue.Value6^.Value := AValue;
+  FValue.Value6 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -2054,10 +2125,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE7;
-    New(FValue.Value7);
   end;
   
-  FValue.Value7^.Value := AValue;
+  FValue.Value7 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -2067,10 +2137,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE8;
-    New(FValue.Value8);
   end;
   
-  FValue.Value8^.Value := AValue;
+  FValue.Value8 := AValue;
 end;
 
 procedure TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}
@@ -2080,10 +2149,72 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE9;
-    New(FValue.Value9);
   end;
   
-  FValue.Value9^.Value := AValue;
+  FValue.Value9 := AValue;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue4 : T4;
+begin
+  if FValue.ValueType <> VALUE_TYPE4 then
+    raise ETypeUndefinedException.Create('Variant value is not T4.');
+  Result := FValue.Value4;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue5 : T5;
+begin
+  if FValue.ValueType <> VALUE_TYPE5 then
+    raise ETypeUndefinedException.Create('Variant value is not T5.');
+  Result := FValue.Value5;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue6 : T6;
+begin
+  if FValue.ValueType <> VALUE_TYPE6 then
+    raise ETypeUndefinedException.Create('Variant value is not T6.');
+  Result := FValue.Value6;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue7 : T7;
+begin
+  if FValue.ValueType <> VALUE_TYPE7 then
+    raise ETypeUndefinedException.Create('Variant value is not T7.');
+  Result := FValue.Value7;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue8 : T8;
+begin
+  if FValue.ValueType <> VALUE_TYPE8 then
+    raise ETypeUndefinedException.Create('Variant value is not T8.');
+  Result := FValue.Value8;
+end;
+
+function TVariant9{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9>{$ENDIF}.GetValue9 : T9;
+begin
+  if FValue.ValueType <> VALUE_TYPE9 then
+    raise ETypeUndefinedException.Create('Variant value is not T9.');
+  Result := FValue.Value9;
 end;
 
 { TVariant10 }
@@ -2092,8 +2223,6 @@ constructor TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
   {$ENDIF}.Create;
 begin
   FValue.ValueType := VALUE_TYPE1;
-  New(FValue.Value1);
-  FValue.Value1^.Value := Default(T1);
 end;
 
 destructor TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2108,34 +2237,34 @@ procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Dispose(FValue.Value1);
+      FValue.Value1 := Default(T1);
     end;
     VALUE_TYPE2 : begin
-      Dispose(FValue.Value2);
+      FValue.Value2 := Default(T2);
     end;
     VALUE_TYPE3 : begin
-      Dispose(FValue.Value3);
+      FValue.Value3 := Default(T3);
     end;
     VALUE_TYPE4 : begin
-      Dispose(FValue.Value4);
+      FValue.Value4 := Default(T4);
     end;
     VALUE_TYPE5 : begin
-      Dispose(FValue.Value5);
+      FValue.Value5 := Default(T5);
     end;
     VALUE_TYPE6 : begin
-      Dispose(FValue.Value6);
+      FValue.Value6 := Default(T6);
     end;
     VALUE_TYPE7 : begin
-      Dispose(FValue.Value7);
+      FValue.Value7 := Default(T7);
     end;
     VALUE_TYPE8 : begin
-      Dispose(FValue.Value8);
+      FValue.Value8 := Default(T8);
     end;
     VALUE_TYPE9 : begin
-      Dispose(FValue.Value9);
+      FValue.Value9 := Default(T9);
     end;
     VALUE_TYPE10 : begin
-      Dispose(FValue.Value10);
+      FValue.Value10 := Default(T10);
     end;
   end;
 end;
@@ -2151,34 +2280,34 @@ function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
 begin
   case FValue.ValueType of
     VALUE_TYPE1 : begin
-      Exit(TVariantValue1.Create(FValue.Value1^.Value));
+      Exit(TVariantValue1.Create(FValue.Value1));
     end;
     VALUE_TYPE2 : begin
-      Exit(TVariantValue2.Create(FValue.Value2^.Value));
+      Exit(TVariantValue2.Create(FValue.Value2));
     end;
     VALUE_TYPE3 : begin
-      Exit(TVariantValue3.Create(FValue.Value3^.Value));
+      Exit(TVariantValue3.Create(FValue.Value3));
     end;
     VALUE_TYPE4 : begin
-      Exit(TVariantValue4.Create(FValue.Value4^.Value));
+      Exit(TVariantValue4.Create(FValue.Value4));
     end;
     VALUE_TYPE5 : begin
-      Exit(TVariantValue5.Create(FValue.Value5^.Value));
+      Exit(TVariantValue5.Create(FValue.Value5));
     end;
     VALUE_TYPE6 : begin
-      Exit(TVariantValue6.Create(FValue.Value6^.Value));
+      Exit(TVariantValue6.Create(FValue.Value6));
     end;
     VALUE_TYPE7 : begin
-      Exit(TVariantValue7.Create(FValue.Value7^.Value));
+      Exit(TVariantValue7.Create(FValue.Value7));
     end;
     VALUE_TYPE8 : begin
-      Exit(TVariantValue8.Create(FValue.Value8^.Value));
+      Exit(TVariantValue8.Create(FValue.Value8));
     end;
     VALUE_TYPE9 : begin
-      Exit(TVariantValue9.Create(FValue.Value9^.Value));
+      Exit(TVariantValue9.Create(FValue.Value9));
     end;
     VALUE_TYPE10 : begin
-      Exit(TVariantValue10.Create(FValue.Value10^.Value));
+      Exit(TVariantValue10.Create(FValue.Value10));
     end;
   end;
 
@@ -2192,10 +2321,9 @@ begin
   begin  
     DeleteValue;
     FValue.ValueType := VALUE_TYPE1;
-    New(FValue.Value1);
   end;
 
-  FValue.Value1^.Value := AValue;
+  FValue.Value1 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2205,10 +2333,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE2;
-    New(FValue.Value2);
   end;
   
-  FValue.Value2^.Value := AValue;
+  FValue.Value2 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2218,10 +2345,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE3;
-    New(FValue.Value3);
   end;
   
-  FValue.Value3^.Value := AValue;
+  FValue.Value3 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2231,10 +2357,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE4;
-    New(FValue.Value4);
   end;
   
-  FValue.Value4^.Value := AValue;
+  FValue.Value4 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2244,10 +2369,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE5;
-    New(FValue.Value5);
   end;
   
-  FValue.Value5^.Value := AValue;
+  FValue.Value5 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2257,10 +2381,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE6;
-    New(FValue.Value6);
   end;
   
-  FValue.Value6^.Value := AValue;
+  FValue.Value6 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2270,10 +2393,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE7;
-    New(FValue.Value7);
   end;
   
-  FValue.Value7^.Value := AValue;
+  FValue.Value7 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2283,10 +2405,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE8;
-    New(FValue.Value8);
   end;
   
-  FValue.Value8^.Value := AValue;
+  FValue.Value8 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2296,10 +2417,9 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE9;
-    New(FValue.Value9);
   end;
   
-  FValue.Value9^.Value := AValue;
+  FValue.Value9 := AValue;
 end;
 
 procedure TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>
@@ -2309,10 +2429,79 @@ begin
   begin
     DeleteValue;
     FValue.ValueType := VALUE_TYPE10;
-    New(FValue.Value10);
   end;
   
-  FValue.Value10^.Value := AValue;
+  FValue.Value10 := AValue;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue1 : T1;
+begin
+  if FValue.ValueType <> VALUE_TYPE1 then
+    raise ETypeUndefinedException.Create('Variant value is not T1.');
+  Result := FValue.Value1;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue2 : T2;
+begin
+  if FValue.ValueType <> VALUE_TYPE2 then
+    raise ETypeUndefinedException.Create('Variant value is not T2.');
+  Result := FValue.Value2;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue3 : T3;
+begin
+  if FValue.ValueType <> VALUE_TYPE3 then
+    raise ETypeUndefinedException.Create('Variant value is not T3.');
+  Result := FValue.Value3;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue4 : T4;
+begin
+  if FValue.ValueType <> VALUE_TYPE4 then
+    raise ETypeUndefinedException.Create('Variant value is not T4.');
+  Result := FValue.Value4;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue5 : T5;
+begin
+  if FValue.ValueType <> VALUE_TYPE5 then
+    raise ETypeUndefinedException.Create('Variant value is not T5.');
+  Result := FValue.Value5;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue6 : T6;
+begin
+  if FValue.ValueType <> VALUE_TYPE6 then
+    raise ETypeUndefinedException.Create('Variant value is not T6.');
+  Result := FValue.Value6;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue7 : T7;
+begin
+  if FValue.ValueType <> VALUE_TYPE7 then
+    raise ETypeUndefinedException.Create('Variant value is not T7.');
+  Result := FValue.Value7;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue8 : T8;
+begin
+  if FValue.ValueType <> VALUE_TYPE8 then
+    raise ETypeUndefinedException.Create('Variant value is not T8.');
+  Result := FValue.Value8;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue9 : T9;
+begin
+  if FValue.ValueType <> VALUE_TYPE9 then
+    raise ETypeUndefinedException.Create('Variant value is not T9.');
+  Result := FValue.Value9;
+end;
+
+function TVariant10{$IFNDEF FPC}<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10>{$ENDIF}.GetValue10 : T10;
+begin
+  if FValue.ValueType <> VALUE_TYPE10 then
+    raise ETypeUndefinedException.Create('Variant value is not T10.');
+  Result := FValue.Value10;
 end;
 
 end.

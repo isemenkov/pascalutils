@@ -9,6 +9,7 @@ PascalUtils is an object library for delphi and FreePascal of data structures th
 * [Requierements](#requirements)
 * [Installation](#installation)
 * [Usage](#usage)
+* [Benchmarks](#benchmarks)
 * [Data structures](#data-structures)
   * [TAny](#tany)
   * [TOptional](#toptional)
@@ -69,6 +70,20 @@ Get the sources and add the *source* directory to the project search path.  For 
 Clone the repository `git clone https://github.com/isemenkov/pascalutils`.
 
 Add the unit you want to use to the `uses` clause.
+
+
+
+### Benchmarks
+
+```
+cd benchmarks
+mkdir -p lib
+fpc -O3 -Fu../source -FUlib -FE. pascalutils_benchmark.lpr
+./pascalutils_benchmark [scale]
+```
+
+Prints time, heap allocations per operation and heap bytes left allocated after each benchmark.
+Add `-dUSE_OPTIONAL` to the `fpc` command to measure the build where iterators and errors stacks return `TOptional` values.
 
 
 
@@ -275,6 +290,7 @@ type
   * [GetType](https://github.com/isemenkov/pascalutils/wiki/TVariant#gettype)
   * [GetValue](https://github.com/isemenkov/pascalutils/wiki/TVariant#getvalue)
   * [SetValue](https://github.com/isemenkov/pascalutils/wiki/TVariant#setvalue)
+  * GetValue1 .. GetValueN: return the stored value as T1 .. TN without allocating a wrapper object; raise ETypeUndefinedException if the variant holds another type
 
 *More details read on* [wiki page](https://github.com/isemenkov/pascalutils/wiki/TVariant).
 

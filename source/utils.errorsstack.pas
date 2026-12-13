@@ -57,13 +57,7 @@ type
       {$ENDIF}
   protected
     type
-      { Internal container storage data type. }
-      PData = ^TData;
-      TData = record
-        Value : T;
-      end;
-
-      TErrorsDynArray = array of PData;
+            TErrorsDynArray = array of T;
       PErrorsDynArray = ^TErrorsDynArray;
   public
     type
@@ -85,8 +79,11 @@ type
         { Return True if we can move to next element. }
         function MoveNext : Boolean; override;
 
-        { Return enumerator for in operator. }
+                { Return enumerator for in operator. }
         function GetEnumerator : TIterator; override;
+
+        { Move iterator to the next entry in place. }
+        procedure Advance; override;
       protected
         { Get item value. }
         function GetValue : {$IFNDEF USE_OPTIONAL}T{$ELSE}TOptionalError
@@ -131,7 +128,7 @@ type
     { Reallocate the array to the new size }
     function Enlarge : Boolean;
   protected
-    FData : array of PData;
+        FData : TErrorsDynArray;
     FLength : LongInt;
     FAlloced : LongInt;
   end;
@@ -173,8 +170,11 @@ type
         { Return True if we can move to next element. }
         function MoveNext : Boolean; override;
 
-        { Return enumerator for in operator. }
+                { Return enumerator for in operator. }
         function GetEnumerator : TIterator; override;
+
+        { Move iterator to the next entry in place. }
+        procedure Advance; override;
       protected
         { Get item value. }
         function GetValue : {$IFNDEF USE_OPTIONAL}T{$ELSE}TOptionalError
@@ -284,7 +284,7 @@ end;
 function TArrayErrorsStack{$IFNDEF FPC}<T>{$ENDIF}.TIterator.GetValue :
   {$IFNDEF USE_OPTIONAL}T{$ELSE}TOptionalError{$ENDIF};
 begin
-  if FPosition > FLength then
+  if (FPosition < 0) or (FPosition >= FLength) then
   begin
     {$IFNDEF USE_OPTIONAL}
     raise EErrorNotExists.Create('Error value not exists.');
@@ -293,8 +293,13 @@ begin
     {$ENDIF}
   end;
 
-  Result := {$IFDEF USE_OPTIONAL}TOptionalError.Create({$ENDIF}
-    FArray^[FPosition]^.Value{$IFDEF USE_OPTIONAL}){$ENDIF};
+    Result := {$IFDEF USE_OPTIONAL}TOptionalError.Create({$ENDIF}
+    FArray^[FLength - 1 - FPosition]{$IFDEF USE_OPTIONAL}){$ENDIF};
+end;
+
+procedure TArrayErrorsStack{$IFNDEF FPC}<T>{$ENDIF}.TIterator.Advance;
+begin
+  Inc(FPosition);
 end;
 
 function TArrayErrorsStack{$IFNDEF FPC}<T>{$ENDIF}.TIterator.GetCurrent :
@@ -343,7 +348,7 @@ begin
     end;
   end;
 
-  FData[FLength]^.Value := AError;
+    FData[FLength] := AError;
   Inc(FLength);
 end;
 
@@ -359,8 +364,10 @@ begin
     {$ENDIF}
   end;
 
-  Result := FData[FLength]^.Value;
-  Dec(FLength);
+      Dec(FLength);
+  Result := {$IFDEF USE_OPTIONAL}TOptionalError.Create({$ENDIF}FData[FLength]
+    {$IFDEF USE_OPTIONAL}){$ENDIF};
+  FData[FLength] := Default(T);
 end;
 
 function TArrayErrorsStack{$IFNDEF FPC}<T>{$ENDIF}.Count : LongInt;
@@ -436,8 +443,14 @@ end;
 function TListErrorsStack{$IFNDEF FPC}<T>{$ENDIF}.TIterator.GetCurrent :
   {$IFNDEF USE_OPTIONAL}T{$ELSE}TOptionalError{$ENDIF};
 begin
-  Result := GetValue;
+    Result := GetValue;
   FItem := FItem^.Next;
+end;
+
+procedure TListErrorsStack{$IFNDEF FPC}<T>{$ENDIF}.TIterator.Advance;
+begin
+  if FItem <> nil then
+    FItem := FItem^.Next;
 end;
 
 { TListErrorsStack }
@@ -455,9 +468,10 @@ begin
   while FFirstNode <> nil do
   begin
     NextNode := FFirstNode^.Next;
-    Dispose(FFirstNode);
+        Dispose(FFirstNode);
     FFirstNode := NextNode;
   end;
+  inherited Destroy;
 end;
 
 procedure TListErrorsStack{$IFNDEF FPC}<T>{$ENDIF}.Push (AError : T);
@@ -485,7 +499,8 @@ begin
     {$ENDIF}
   end;
 
-  Result := FFirstNode^.Value;
+    Result := {$IFDEF USE_OPTIONAL}TOptionalError.Create({$ENDIF}
+    FFirstNode^.Value{$IFDEF USE_OPTIONAL}){$ENDIF};
   CurrNode := FFirstNode;
   FFirstNode := FFirstNode^.Next;
   Dispose(CurrNode);

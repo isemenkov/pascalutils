@@ -80,3 +80,8 @@ lib/
 
 # wiki pages
 wiki/
+
+# test and benchmark binaries
+unit-tests/pascalutils_testproject
+benchmarks/pascalutils_benchmark
+

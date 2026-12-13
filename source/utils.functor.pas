@@ -428,7 +428,7 @@ function TDefaultLessFunctor{$IFNDEF FPC}<V>{$ENDIF}
   .Call(AValue1, AValue2 : V) : Boolean;
 begin
   {$IFNDEF FPC}
-  Result := TComparer<V>.Default.Compare(AValue1, AValue2) < 1;
+  Result := TComparer<V>.Default.Compare(AValue1, AValue2) < 0;
   {$ELSE}
   Result := AValue1 < AValue2;
   {$ENDIF}
@@ -438,7 +438,7 @@ function TDefaultGreaterFunctor{$IFNDEF FPC}<V>{$ENDIF}
   .Call(AValue1, AValue2 : V) : Boolean;
 begin
   {$IFNDEF FPC}
-  Result := TComparer<V>.Default.Compare(AValue1, AValue2) > 1;
+  Result := TComparer<V>.Default.Compare(AValue1, AValue2) > 0;
   {$ELSE}
   Result := AValue1 > AValue2;
   {$ENDIF}

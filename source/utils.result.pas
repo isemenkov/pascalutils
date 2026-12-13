@@ -57,8 +57,7 @@ type
     { Create new result contains error }
     constructor CreateError (AError : E);
 
-    { Destroy stored value }
-    destructor Destroy; override; 
+     
 
     { Return true if result contains value }
     function IsOk : Boolean;
@@ -77,14 +76,10 @@ type
       {$IFNDEF DEBUG}inline;{$ENDIF}
   protected
     type
-      PV = ^V;
-      PE = ^E;
-
-      TValue = record
+            TValue = record
         Ok : Boolean;
-        case Boolean of
-          True  : (Value : PV);
-          False : (Error : PE);
+        Value : V;
+        Error : E;
       end;
   protected
     FValue : TValue;
@@ -99,8 +94,7 @@ type
     { Create new result contains error }
     constructor CreateError (AError : E);
 
-    { Destroy stored value }
-    destructor Destroy; override;
+    
 
     { Return true if result not contains error }
     function IsOk : Boolean;
@@ -115,11 +109,9 @@ type
       {$IFNDEF DEBUG}inline;{$ENDIF}
   protected
     type
-      PE = ^E;
-
-      TValue = record
+            TValue = record
         Ok : Boolean;
-        Error : PE;
+        Error : E;
       end;
   protected
     FValue : TValue;
@@ -132,28 +124,13 @@ implementation
 constructor TResult{$IFNDEF FPC}<V, E>{$ENDIF}.CreateValue (AValue : V);
 begin
   FValue.Ok := True;
-  New(FValue.Value);
-  FValue.Value^ := AValue;
+  FValue.Value := AValue;
 end;
 
 constructor TResult{$IFNDEF FPC}<V, E>{$ENDIF}.CreateError (AError : E);
 begin
   FValue.Ok := False;
-  New(FValue.Error);
-  FValue.Error^ := AError;
-end;
-
-destructor TResult{$IFNDEF FPC}<V, E>{$ENDIF}.Destroy;
-begin
-  if IsOk then
-  begin
-    Dispose(FValue.Value);
-  end else
-  begin
-    Dispose(FValue.Error);
-  end;
-
-  inherited Destroy;
+  FValue.Error := AError;
 end;
 
 function TResult{$IFNDEF FPC}<V, E>{$ENDIF}.IsOk : Boolean;
@@ -170,7 +147,7 @@ function TResult{$IFNDEF FPC}<V, E>{$ENDIF}.Value : V;
 begin
   if IsOk then
   begin
-    Result := FValue.Value^;
+    Result := FValue.Value;
   end else 
   begin
     raise TValueNotExistsException.Create('Value not exists');
@@ -181,7 +158,7 @@ function TResult{$IFNDEF FPC}<V, E>{$ENDIF}.Error : E;
 begin
   if IsErr then
   begin
-    Result := FValue.Error^;
+    Result := FValue.Error;
   end else 
   begin
     raise TErrorNotExistsException.Create('Error not exists');
@@ -192,25 +169,13 @@ end;
 
 constructor TVoidResult{$IFNDEF FPC}<E>{$ENDIF}.CreateValue;
 begin
-  FValue.Ok := True;
-  FValue.Error := nil;
+    FValue.Ok := True;
 end;
 
 constructor TVoidResult{$IFNDEF FPC}<E>{$ENDIF}.CreateError (AError : E);
 begin
   FValue.Ok := False;
-  New(FValue.Error);
-  FValue.Error^ := AError;
-end;
-
-destructor TVoidResult{$IFNDEF FPC}<E>{$ENDIF}.Destroy;
-begin
-  if not IsOk then
-  begin
-    Dispose(FValue.Error);
-  end;
-
-  inherited Destroy;
+  FValue.Error := AError;
 end;
 
 function TVoidResult{$IFNDEF FPC}<E>{$ENDIF}.IsOk : Boolean;
@@ -227,7 +192,7 @@ function TVoidResult{$IFNDEF FPC}<E>{$ENDIF}.Error : E;
 begin
   if IsErr then
   begin
-    Result := FValue.Error^;
+    Result := FValue.Error;
   end else
   begin
     raise TErrorNotExistsException.Create('Error not exists');

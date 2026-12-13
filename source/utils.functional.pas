@@ -80,8 +80,11 @@ type
         { Return True if we can move to next element. }
         function MoveNext : Boolean; override;
 
-        { Return enumerator for in operator. }
+                { Return enumerator for in operator. }
         function GetEnumerator : TIterator; override;
+
+        { Move iterator to the next entry in place. }
+        procedure Advance; override;
       protected
         { Get item value. }
         function GetValue : {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue
@@ -94,20 +97,24 @@ type
           {$ENDIF} read GetValue;
 
         property Current : TIterator read GetCurrent;
+            public
+        destructor Destroy; override;
       protected
         FValue : V;
+        FValueReady : Boolean;
         FInnerIterator : Iterator;
         FFunctor : Functor;
+        FStarted : Boolean;
       end;
-  public 
+    public 
     constructor Create (AIterator : Iterator; AFunctor : Functor);
+    destructor Destroy; override;
 
     { Return True if we can move to next element. }
     function MoveNext : Boolean;
 
     { Retrive the first entry. }
     function FirstEntry : TIterator;
-      {$IFNDEF DEBUG}inline;{$ENDIF}
 
     { Return enumerator for in operator. }
     function GetEnumerator : TIterator;
@@ -346,18 +353,33 @@ constructor TAccumulate{$IFNDEF FPC}<V, Iterator, Functor>{$ENDIF}.Create
   (AIterator : Iterator; AInitial : V);
 var
   Func : Functor;
+  Iter : Iterator;
+  {$IFDEF USE_OPTIONAL}
+  Opt : {$IFDEF FPC}specialize{$ENDIF} TOptional<V>;
+  {$ENDIF}
 begin
   FValue := AInitial;
-  Func := Functor.Create;  
-
-  while AIterator.MoveNext do
-  begin
-    FValue := Func.Call(FValue, AIterator.GetValue
-      {$IFDEF USE_OPTIONAL}.Unwrap{$ENDIF});
-    AIterator := AIterator.Next;
+  Func := Functor.Create;
+  Iter := Iterator(AIterator.GetEnumerator);
+  try
+        while Iter.HasValue do
+    begin
+      {$IFDEF USE_OPTIONAL}
+      Opt := Iter.GetValue;
+      try
+        FValue := Func.Call(FValue, Opt.Unwrap);
+      finally
+        Opt.Free;
+      end;
+      {$ELSE}
+      FValue := Func.Call(FValue, Iter.GetValue);
+      {$ENDIF}
+      Iter.Advance;
+    end;
+  finally
+    Iter.Free;
+    Func.Free;
   end;
-
-  FreeAndNil(Func);
 end;
 
 { Accumulate functors. }
@@ -549,16 +571,21 @@ begin
   Result := AValue1 * AValue2;
 end;
 
-{ TMap }
+{ TMap.TIterator }
 
 constructor TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.Create
   (AIterator : Iterator; AFunctor : Functor);
 begin
   FInnerIterator := AIterator;
   FFunctor := AFunctor;
-  if AIterator.HasValue then  
-    FValue := FFunctor.Call(AIterator.GetValue
-    {$IFDEF USE_OPTIONAL}.Unwrap{$ENDIF});
+  FValueReady := False;
+  FStarted := False;
+end;
+
+destructor TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.Destroy;
+begin
+  FInnerIterator.Free;
+  inherited Destroy;
 end;
 
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.HasValue :
@@ -570,24 +597,52 @@ end;
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.Next :
   TIterator;
 begin
-  Result := TIterator.Create(FInnerIterator.Next, FFunctor);
+  Result := TIterator.Create(Iterator(FInnerIterator.Next), FFunctor);
 end;
 
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.MoveNext :
   Boolean;
 begin
-  Result := FInnerIterator.MoveNext;
+  if FStarted then
+    Advance
+  else
+    FStarted := True;
+  Result := FInnerIterator.HasValue;
 end;
 
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.GetEnumerator
   : TIterator;
 begin
-  Result := TIterator.Create(FInnerIterator, FFunctor);
+  Result := TIterator.Create(Iterator(FInnerIterator.GetEnumerator), FFunctor);
+end;
+
+procedure TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.Advance;
+begin
+  FInnerIterator.Advance;
+  FValueReady := False;
 end;
 
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.GetValue :
-  {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue{$ENDIF};
+    {$IFNDEF USE_OPTIONAL}V{$ELSE}TOptionalValue{$ENDIF};
+{$IFDEF USE_OPTIONAL}
+var
+  Opt : TOptionalValue;
+{$ENDIF}
 begin
+  if not FValueReady then
+  begin
+    {$IFDEF USE_OPTIONAL}
+    Opt := FInnerIterator.GetValue;
+    try
+      FValue := FFunctor.Call(Opt.Unwrap);
+    finally
+      Opt.Free;
+    end;
+    {$ELSE}
+    FValue := FFunctor.Call(FInnerIterator.GetValue);
+    {$ENDIF}
+    FValueReady := True;
+  end;
   Result := {$IFNDEF USE_OPTIONAL}FValue{$ELSE}TOptionalValue.Create(FValue)
     {$ENDIF};
 end;
@@ -595,11 +650,7 @@ end;
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.TIterator.GetCurrent :
   TIterator;
 begin
-  Result := TIterator.Create(FInnerIterator, FFunctor);
-  FInnerIterator := Iterator(FInnerIterator.Next);
-  if FInnerIterator.HasValue then
-    FValue := FFunctor.Call(FInnerIterator.GetValue
-    {$IFDEF USE_OPTIONAL}.Unwrap{$ENDIF});
+  Result := Self;
 end;
 
 { TMap }
@@ -609,7 +660,13 @@ constructor TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.Create
 begin
   FBaseIterator := AIterator;
   FFunctor := AFunctor;
-  FIterator := TIterator.Create(AIterator, AFunctor);
+  FIterator := FirstEntry;
+end;
+
+destructor TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.Destroy;
+begin
+  FIterator.Free;
+  inherited Destroy;
 end;
 
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.MoveNext : Boolean;
@@ -620,14 +677,13 @@ end;
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.GetEnumerator :
   TIterator;
 begin
-  Result := FIterator;
-  FIterator := FIterator.Next;
+  Result := FirstEntry;
 end;
 
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.FirstEntry : 
   TIterator;
 begin
-  Result := TIterator.Create(FBaseIterator, FFunctor);
+  Result := TIterator.Create(Iterator(FBaseIterator.GetEnumerator), FFunctor);
 end;
 
 function TMap{$IFNDEF FPC}<V, Iterator; Functor>{$ENDIF}.GetCurrent : 
